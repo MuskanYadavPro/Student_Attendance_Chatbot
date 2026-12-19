@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+streamlit
+requests
+pandas
+numpy
+python-dotenv
+langchain
+langchain-core
+langchain-groq
+langgraph
