@@ -3,7 +3,17 @@ import streamlit as st
 import requests
 import pandas as pd
 
-API_URL = "http://127.0.0.1:8000"
+import os
+
+try:
+    API_URL = st.secrets["API_URL"]
+except (KeyError, FileNotFoundError):
+    API_URL = os.getenv(
+        "API_URL",
+        "http://127.0.0.1:8000"
+    )
+
+API_URL = API_URL.rstrip("/")
 
 st.set_page_config(
     page_title="Student Attendance AI",
